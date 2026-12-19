@@ -33,14 +33,14 @@ tracking are real, the readings are scripted. To decode real speech, see
 
 ```mermaid
 flowchart LR
-    subgraph device [Phone or edge device]
-        A[Camera] --> B[Face detection] --> C[Mouth crops]
+    subgraph device ["Phone or edge device"]
+        A["Camera<br/>25 fps"] --> B["Face detection<br/>BlazeFace, on device"] --> C["Mouth crops<br/>96×96 grayscale"]
     end
-    subgraph server [Server]
-        D[Lip-reading model] --> E[Phrase cleanup]
+    subgraph server ["Server"]
+        D["VSR Conformer<br/>beam search + LM"] -->|"top 5 hypotheses"| E["Phrase cleanup<br/>LLM + clinical phrase bank"]
     end
-    C -->|mouth crops only| D
-    E -->|text| F[Text and speech]
+    C -->|"gzipped frames"| D
+    E -->|"text, alternates,<br/>uncertainty flag"| F["Display and<br/>text-to-speech"]
 ```
 
 1. The device finds the face and crops the mouth. Only grayscale mouth crops
