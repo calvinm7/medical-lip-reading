@@ -1,0 +1,24 @@
+[project]
+name = "sotto-server"
+version = "0.1.0"
+description = "VSR inference service for Sotto"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "six",
+    "fastapi",
+    "uvicorn",
+    "gdown",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+# Only needed for the validation harness, never in production.
+validate = [
+    "mediapipe",
+    "opencv-python-headless",
+    "scikit-image",
+    "av",
+    "yt-dlp",
+]

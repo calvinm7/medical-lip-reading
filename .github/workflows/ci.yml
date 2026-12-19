@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    name: Web lint, unit tests, build, fake-camera E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - run: npx playwright install --with-deps chromium
+
+      # Demo mode needs no weights and no keys, so the whole
+      # capture path runs here: BlazeFace on a synthetic clip
+      # played as the camera, mouth crops, gzipped upload, decode.
+      # The E2E waits for the server itself.
+      - name: Fake-camera E2E against demo mode
+        run: |
+          INFERENCE_URL=demo npm start &
+          npm run e2e
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: web/.e2e
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  server:
+    name: Inference server tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+
+      # The transform, the capped gunzip, and endpoint validation.
+      # None of it needs the checkpoints.
+      - name: Tests without weights
+        run: uv run --group dev pytest -q

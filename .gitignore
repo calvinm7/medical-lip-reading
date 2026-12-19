@@ -1,0 +1,24 @@
+# OS junk
+.DS_Store
+*.log
+
+# Local notes
+secrets.local.md
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Env files
+.env*
+!.env.example
+
+# Recordings and captured media are never tracked
+*.webm
+*.mp4
+*.mov
+*.y4m
+
+# Local working notes, plans, and mockups
+development_artifacts/
