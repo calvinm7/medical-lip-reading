@@ -12,8 +12,10 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-Code vendored under server/espnet/ is derived from ESPnet and remains under
-the Apache License 2.0; see server/espnet/LICENSE.
+Code vendored under server/espnet/ is derived from ESPnet, and the files
+under server/validation/reference/ are derived from Visual Speech Recognition
+for Multiple Languages (Imperial College London). Both remain under the
+Apache License 2.0; see server/espnet/LICENSE.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

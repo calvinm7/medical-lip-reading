@@ -1,8 +1,8 @@
 # Fine-tuning data prep
 
-The Spanish model was trained on about 16 hours of video. Scripted
-recordings of the phrase bank, from the speakers who will use the
-app, are the most useful data for closing that gap.
+Optional. For better results, you can train the model on scripted
+recordings from the phrase bank. This folder turns those recordings
+into training data. The training step itself is not included.
 
 ## 1. Record
 

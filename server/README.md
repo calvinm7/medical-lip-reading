@@ -25,6 +25,16 @@ in `web/.env.local`. On a laptop CPU a decode takes tens of
 seconds at full beam; set `BEAM_EN=5 BEAM_ES=5` for faster local
 plumbing tests (quality drops, so never in production).
 
+## Developer tooling
+
+Neither folder is needed to run the service.
+
+- `finetune/`: for better results, you can train the model on
+  scripted recordings from the phrase bank. This prepares them as
+  training data. See `finetune/README.md`.
+- `validation/`: for developers. Checks that the app crops the mouth
+  the way the model expects. See `validation/README.md`.
+
 ## API
 
 - `GET /health`: liveness, reports loaded languages.

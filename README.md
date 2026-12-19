@@ -35,11 +35,6 @@ cp ../.env.example .env.local      # points INFERENCE_URL at the server above
 npm run dev
 ```
 
-Open http://localhost:3000, start the camera, and hold the button while
-mouthing a phrase. On a laptop CPU a reading takes tens of seconds; for
-real-time use, deploy the server to a GPU with `server/modal_app.py` and set
-`INFERENCE_URL` and `INFERENCE_TOKEN` in `web/.env.local`.
-
 Without `web/.env.local` the app runs in demo mode: the camera and mouth
 tracking are real, but the readings are scripted.
 
@@ -63,7 +58,17 @@ flowchart LR
 3. The candidates are checked against a bank of common clinical phrases.
    Uncertain results are flagged so the clinician can confirm with the patient.
 
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `web/` | The app. |
+| `server/` | The lip-reading model server. |
+| `web/app/record/`, `server/finetune/` | Optional. For better results, you can train the model on scripted recordings from the phrase bank. These record them and prepare the training data. |
+| `web/app/dev/`, `server/validation/` | Optional, for developers. These check that the app crops the mouth the way the model expects. |
+
 ## License
 
-MIT. Vendored ESPnet code in `server/espnet/` is Apache 2.0. The pretrained
-model weights are licensed for non-commercial research use only.
+MIT. Third-party code in `server/espnet/` and `server/validation/reference/`
+is Apache 2.0. The pretrained model weights are licensed for non-commercial
+research use only.
