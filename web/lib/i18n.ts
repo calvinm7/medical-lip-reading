@@ -48,6 +48,7 @@ const en = {
   aboutWhat: "Reads the patient's lips and shows the words here.",
   aboutPrivacy: "Only the mouth area leaves the phone, never the face.",
   demo: "Demo",
+  demoBanner: "Demo mode. No live lip reading until inference is set up.",
   aboutDemo:
     "Demo: the camera and mouth tracking are real, the readings come from a fixed script. Set INFERENCE_URL to decode live video.",
   patientLang: "Patient language",
@@ -108,6 +109,8 @@ const es: typeof en = {
   aboutWhat: "Lee los labios del paciente y muestra las palabras aquí.",
   aboutPrivacy: "Solo el área de la boca sale del teléfono, nunca la cara.",
   demo: "Demo",
+  demoBanner:
+    "Modo demo. Sin lectura de labios en vivo hasta configurar la inferencia.",
   aboutDemo:
     "Demo: la cámara y el seguimiento de la boca son reales, las lecturas vienen de un guion fijo. Configure INFERENCE_URL para decodificar video en vivo.",
   patientLang: "Idioma del paciente",

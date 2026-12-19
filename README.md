@@ -17,17 +17,31 @@ it, with over 30 unique patients, and 150+ conversations!
 </p>
 <p align="center"><sub>For illustrative purposes only.</sub></p>
 
-## Try it
+## Setup
+
+Needs [uv](https://docs.astral.sh/uv/) and Node 22.
 
 ```sh
+# 1. Inference server
+cd server
+uv sync
+uv run python download_models.py   # about 1.5 GB of weights, into server/models/
+uv run uvicorn app:app --port 8000
+
+# 2. Web app, in a second terminal
 cd web
 npm install
+cp ../.env.example .env.local      # points INFERENCE_URL at the server above
 npm run dev
 ```
 
-Open http://localhost:3000. This runs in demo mode: the camera and mouth
-tracking are real, the readings are scripted. To decode real speech, see
-[`server/`](server/README.md).
+Open http://localhost:3000, start the camera, and hold the button while
+mouthing a phrase. On a laptop CPU a reading takes tens of seconds; for
+real-time use, deploy the server to a GPU with `server/modal_app.py` and set
+`INFERENCE_URL` and `INFERENCE_TOKEN` in `web/.env.local`.
+
+Without `web/.env.local` the app runs in demo mode: the camera and mouth
+tracking are real, but the readings are scripted.
 
 ## How it works
 

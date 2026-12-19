@@ -280,6 +280,14 @@ export default function Home() {
         className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4"
         style={{ paddingBottom: "calc(var(--safe-bottom) + 16px)" }}
       >
+        {demo && (
+          <p
+            className="px-1 pt-3 text-[13px] font-semibold"
+            style={{ color: "var(--danger)" }}
+          >
+            {t.demoBanner}
+          </p>
+        )}
         <div className="pt-3">
           <ModeToggle
             value={mode}
